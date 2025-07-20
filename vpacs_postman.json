@@ -1,0 +1,57 @@
+{
+  "info": {
+    "_postman_id": "vpacs-auth-api",
+    "name": "VPACS Auth API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Admin Signup",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "http://localhost:5000/api/signup", "host": ["http://localhost:5000"], "path": ["api", "signup"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"name\": \"Admin User\",\n    \"email\": \"admin@example.com\",\n    \"cnic\": \"12345-6789012-3\",\n    \"password\": \"AdminPass123\",\n    \"confirmPassword\": \"AdminPass123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "http://localhost:5000/api/login", "host": ["http://localhost:5000"], "path": ["api", "login"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"email\": \"admin@example.com\",\n    \"password\": \"AdminPass123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Get Pending Admin Requests",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer YOUR_TOKEN_HERE" }],
+        "url": { "raw": "http://localhost:5000/api/pending-admins", "host": ["http://localhost:5000"], "path": ["api", "pending-admins"] }
+      }
+    },
+    {
+      "name": "Approve Admin",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Authorization", "value": "Bearer YOUR_TOKEN_HERE" }],
+        "url": { "raw": "http://localhost:5000/api/approve-admin/1", "host": ["http://localhost:5000"], "path": ["api", "approve-admin", "1"] }
+      }
+    },
+    {
+      "name": "Reject Admin",
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Authorization", "value": "Bearer YOUR_TOKEN_HERE" }],
+        "url": { "raw": "http://localhost:5000/api/reject-admin/1", "host": ["http://localhost:5000"], "path": ["api", "reject-admin", "1"] }
+      }
+    }
+  ]
+}
